@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Attention Is All You Need",
+    "url": "https://arxiv.org/pdf/1706.03762"
+  },
+  {
+    "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+    "url": "https://arxiv.org/pdf/2312.00752"
+  },
+  {
+    "title": "Emerging Properties in Self-Supervised Vision Transformers",
+    "url": "https://arxiv.org/pdf/2104.14294"
+  },
+  {
+    "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+    "url": "https://arxiv.org/pdf/2501.12948"
+  },
+  {
+    "title": "SAM 2: Segment Anything in Images and Videos",
+    "url": "https://arxiv.org/pdf/2408.00714"
+  },
+  {
+    "title": "Deep Residual Learning for Image Recognition",
+    "url": "https://arxiv.org/pdf/1512.03385"
+  },
+  {
+    "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+    "url": "https://arxiv.org/pdf/2405.04434"
+  },
+  {
+    "title": "You Only Look Once: Unified, Real-Time Object Detection",
+    "url": "https://arxiv.org/pdf/1506.02640"
+  }
+]
