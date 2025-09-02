@@ -1,4 +1,4 @@
-from typing import Union, List
+from typing import Union, List, Literal
 import glob
 from tqdm import tqdm
 import multiprocessing
@@ -33,11 +33,13 @@ class DocumentLoader:
     """
     def __init__(
         self, 
-        file_types: List[str] = ["pdf", "html"],
+        # file_types: List[str] = ["pdf", "html"],
+        file_types: str = "pdf",
         split_kwargs: dict = {
             "chunk_size": 300,
             "chunk_overlap": 0}
     ) -> None:
+        assert file_types in ["pdf"], "Unsupported file type"
         self.file_types = file_types
         self.doc_splitter = TextSplitter(**split_kwargs)
         self.num_processes = get_num_cpu()
@@ -70,8 +72,9 @@ class DocumentLoader:
         Load all supported documents from a directory.
         """
         files = []
-        for ftype in self.file_types:
-            files.extend(glob.glob(f"{dir_path}/**/*.{ftype}", recursive=True))
+        file_path = f"{dir_path}/*.{self.file_types}"
+        files.extend(glob.glob(file_path, recursive=True))
+        # print(files)
 
         assert len(files) > 0, f"No supported files found in {dir_path}"
         return self.load(files, workers=workers)
@@ -85,6 +88,6 @@ if __name__ == "__main__":
 
     start_time = time.time()
     loader = DocumentLoader()
-    docs = loader.load_dir(DATA_DIR)
+    docs = loader.load_dir(DATA_DIR, workers=2)
     print(f"Loaded {len(docs)} chunks from directory")
     print(f"Time taken: {time.time() - start_time:.2f} seconds")
