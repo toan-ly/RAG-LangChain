@@ -1,0 +1,21 @@
+services:
+  langchain_service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: langchain
+    restart: on-failure
+    volumes:
+      - ${HOME}/.cache/huggingface:/root/.cache/huggingface
+      - ${HOME}/.cache/torch:/root/.cache/torch
+    shm_size: 512m
+    ports:
+      - "8003:8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    entrypoint: ["./run_server.sh"]
